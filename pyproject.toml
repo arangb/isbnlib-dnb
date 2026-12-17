@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools", "isbnlib>=3.9.3,<3.14.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+dynamic = ["version"]
+name = "isbnlib-dnb"
+requires-python = ">= 3.10"
+dependencies = [
+  "isbnlib>=3.9.3,<3.14.0",
+]
+authors = [
+  {name = "Aran Garcia-Bellido", email = "arangbellido@gmail.com"}
+]
+maintainers = [
+  {name = "Aran Garcia-Bellido", email = "arangbellido@gmail.com"}
+]
+description = "A plugin for isbnlib that pulls metadata from the Deutsche National Bibliothek (Germany)"
+readme = "README.rst"
+license = "LGPL-3.0-or-later"
+license-files = ["LICENSE", "AUTHORS.md", "COPYRIGHT"]
+keywords = ["isbn", "isbnlib", "book", "metadata", "dnb", "bibliographic-references"]
+classifiers = [
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: OS Independent",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Topic :: Text Processing :: General",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/arangb/isbnlib-dnb"
+# Documentation = "https://readthedocs.org"
+Repository = "https://github.com/arangb/isbnlib-dnb.git"
+Issues = "https://github.com/arangb/isbnlib-dnb/issues"
+Changelog = "https://github.com/arangb/isbnlib-dnb/blob/main/CHANGES.txt"
+
+[tool.setuptools.packages.find]
+exclude = ["isbnlib_dnb.test*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "isbnlib_dnb.__version__"}
+
+[tool.pytest]
+addopts = ["-v", "--cov-config=setup.cfg"]
+testpaths =["isbnlib_dnb/test"]
