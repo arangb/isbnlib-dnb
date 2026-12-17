@@ -1,3 +1,4 @@
+v0.0.8, 2026-12-17 -- Added pypi release workflow
 v0.0.7, 2023-02-04 -- Fixed \" to %20 in SERVICE_URL, moved to pytest
 v0.0.4, 2020-11-15 -- allow isbnlib 3.10.*
 v0.0.3, 2019-02-21 -- Added language field to list of returned data.
